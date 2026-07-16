@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::selection {
+    background-color: #fbbf24;
+    /* Bright amber */
+    color: #1f2937;
+    /* Dark gray text */
+}
+
+::-moz-selection {
+    background-color: #fbbf24;
+    color: #1f2937;
+}
+
+/* Selection on links*/
+a::selection {
+    background-color: #fcd34d;
+    color: #000;
+}
+
+.text-muted-foreground {
+    color: hsl(215deg 19.18% 76.81%);
+}
+
+@layer base {
+    :root {
+        --background: 222 47% 11%;
+        --foreground: 210 40% 92%;
+
+        --card: 222 47% 13%;
+        --card-foreground: 210 40% 92%;
+
+        --popover: 222 47% 13%;
+        --popover-foreground: 210 40% 92%;
+
+        --primary: 43 100% 70%;
+        --primary-foreground: 222 47% 5%;
+
+        --secondary: 222 47% 18%;
+        --secondary-foreground: 210 40% 92%;
+
+        --muted: 222 47% 16%;
+        --muted-foreground: 215 20% 55%;
+
+        --accent: 43 100% 70%;
+        --accent-foreground: 222 47% 5%;
+
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 210 40% 98%;
+
+        --border: 222 30% 20%;
+        --input: 222 30% 20%;
+        --ring: 43 100% 70%;
+
+        --radius: 0.75rem;
+
+        --gradient-start: 43 100% 70%;
+        --gradient-mid: 35 100% 60%;
+        --gradient-end: 50 100% 75%;
+
+        --glass: 222 47% 15%;
+        --glass-border: 222 30% 25%;
+
+        --sidebar-background: 222 47% 11%;
+        --sidebar-foreground: 210 40% 92%;
+        --sidebar-primary: 43 100% 70%;
+        --sidebar-primary-foreground: 222 47% 5%;
+        --sidebar-accent: 222 47% 18%;
+        --sidebar-accent-foreground: 210 40% 92%;
+        --sidebar-border: 222 30% 20%;
+        --sidebar-ring: 43 100% 70%;
+
+        --glow-primary: 43 100% 70%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+        font-family: 'Inter', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+    .glass-card {
+        @apply bg-glass/40 backdrop-blur-xl border border-glass-border/50 rounded-xl;
+    }
+
+    .gradient-text {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-amber-400 to-yellow-300;
+    }
+
+    .gradient-border {
+        @apply relative;
+        background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+            linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-mid)), hsl(var(--gradient-end))) border-box;
+        border: 1px solid transparent;
+    }
+
+    .gradient-bg {
+        @apply bg-gradient-to-r from-primary via-amber-500 to-yellow-400;
+    }
+
+    .glow-primary {
+        box-shadow: 0 0 40px -10px hsl(var(--primary) / 0.4);
+    }
+
+    .glow-accent {
+        box-shadow: 0 0 40px -10px hsl(var(--accent) / 0.4);
+    }
+
+    .glow-hover {
+        @apply transition-shadow duration-300;
+    }
+
+    .glow-hover:hover {
+        box-shadow: 0 0 25px -5px hsl(var(--primary) / 0.35), 0 0 10px -5px hsl(var(--primary) / 0.2);
+    }
+
+    .text-glow-hover {
+        @apply transition-all duration-300;
+    }
+
+    .animate-ping-slow {
+        animation: ping 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    .text-glow-hover:hover {
+        text-shadow: 0 0 20px hsl(var(--primary) / 0.5), 0 0 40px hsl(var(--primary) / 0.2);
+    }
+
+    .section-padding {
+        @apply py-20 md:py-28 lg:py-32;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+}

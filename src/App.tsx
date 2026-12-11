@@ -21,7 +21,6 @@ const App = () => {
             <Route path="experience" element={<Index section="experience" />} />
             <Route path="contact" element={<Index section="contact" />} />
           </Route>
-          <Route path="/services" element={<Services />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

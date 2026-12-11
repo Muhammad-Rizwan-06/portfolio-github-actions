@@ -2,10 +2,10 @@ import { useEffect } from "react";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Skills from "@/components/sections/Skills";
-import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
 import Experience from "@/components/sections/Experience";
 import Contact from "@/components/sections/Contact";
+import { scrollToId } from "@/lib/scroll";
 
 interface IndexProps {
   section?: string;
@@ -13,14 +13,10 @@ interface IndexProps {
 
 const Index = ({ section }: IndexProps) => {
   useEffect(() => {
-    if (section) {
-      const element = document.getElementById(section);
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: "smooth" });
-        }, 100);
-      }
-    }
+    if (!section) return;
+    // Wait a frame so sections have mounted before scrolling.
+    const t = setTimeout(() => scrollToId(section), 100);
+    return () => clearTimeout(t);
   }, [section]);
 
   return (

@@ -1,38 +1,91 @@
+import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import Lenis from "lenis";
 import Navbar from "@/components/Navbar";
 import ScrollProgress from "@/components/ScrollProgress";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/Whatsapp";
+import { registerLenis } from "@/lib/scroll";
+import { ease } from "@/lib/motion";
+
+const INTRO_KEY = "intro-seen";
+
+const Intro = () => (
+  <motion.div
+    key="intro"
+    className="fixed inset-0 z-[100] flex items-center justify-center bg-background"
+    exit={{ clipPath: "inset(0 0 100% 0)" }}
+    transition={{ duration: 0.7, ease: ease.inOut }}
+  >
+    <div className="overflow-hidden">
+      <motion.p
+        initial={{ y: "100%" }}
+        animate={{ y: "0%" }}
+        transition={{ duration: 0.6, ease: ease.out }}
+        className="font-display text-3xl sm:text-5xl font-bold"
+      >
+        Rizwan<span className="gradient-text">.</span>
+      </motion.p>
+    </div>
+  </motion.div>
+);
 
 const Layout = () => {
+  const [showIntro, setShowIntro] = useState(() => {
+    try {
+      return !sessionStorage.getItem(INTRO_KEY);
+    } catch {
+      return false;
+    }
+  });
+
+  // Intro plays once per browser session.
+  useEffect(() => {
+    if (!showIntro) return;
+    const t = setTimeout(() => {
+      setShowIntro(false);
+      try {
+        sessionStorage.setItem(INTRO_KEY, "1");
+      } catch {
+        /* storage unavailable */
+      }
+    }, 1100);
+    return () => clearTimeout(t);
+  }, [showIntro]);
+
+  // Smooth scrolling, skipped for users who prefer reduced motion.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    registerLenis(lenis);
+    let raf = 0;
+    const loop = (time: number) => {
+      lenis.raf(time);
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      cancelAnimationFrame(raf);
+      registerLenis(null);
+      lenis.destroy();
+    };
+  }, []);
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <ScrollProgress />
-      <Navbar />
-      <main>
-        <Outlet />
-      </main>
-      <Footer />
-      {/* <a
-        href="https://wa.me/923061787775"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-20 right-4 z-40 w-16 h-16 rounded-full bg-gradient-to-br from-[#25d366] to-[#1ebf4a] shadow-[0_12px_20px_rgba(37,211,102,0.35)] flex items-center justify-center border border-white group"
-        title="Chat on WhatsApp"
-      >
-        <span className="absolute -top-10 right-1/2 translate-x-1/3 px-3 py-1.5 rounded-lg bg-green-500 text-xs text-black font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap">
-          Chat on WhatsApp
-        </span>
-        <span className="absolute inset-0 rounded-full bg-white/10 blur-xl opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
-        <span className="absolute inset-0 rounded-full border border-white/30 animate-ping-slow" />
-        <img
-          src="/whatsapp.jpg"
-          alt="WhatsApp"
-          className="relative w-9 h-9 rounded-full object-cover"
-        />
-      </a> */}
-      <WhatsAppButton></WhatsAppButton>
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-background text-foreground">
+        <AnimatePresence>{showIntro && <Intro />}</AnimatePresence>
+        <div className="grain" aria-hidden />
+        <ScrollProgress />
+        <Navbar />
+        <main className="relative z-[2]">
+          <Outlet />
+        </main>
+        <Footer />
+        <WhatsAppButton />
+      </div>
+    </MotionConfig>
   );
 };
 

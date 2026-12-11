@@ -22,10 +22,6 @@ a::selection {
     color: #000;
 }
 
-.text-muted-foreground {
-    color: hsl(215deg 19.18% 76.81%);
-}
-
 @layer base {
     :root {
         --background: 222 47% 11%;
@@ -44,7 +40,7 @@ a::selection {
         --secondary-foreground: 210 40% 92%;
 
         --muted: 222 47% 16%;
-        --muted-foreground: 215 20% 55%;
+        --muted-foreground: 215 19% 72%;
 
         --accent: 43 100% 70%;
         --accent-foreground: 222 47% 5%;
@@ -85,6 +81,7 @@ a::selection {
 
     body {
         @apply bg-background text-foreground font-sans antialiased;
+        overflow-x: clip;
         font-family: 'Inter', sans-serif;
     }
 
@@ -99,7 +96,26 @@ a::selection {
 
     html {
         scroll-behavior: smooth;
+        overflow-x: clip;
     }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-primary/70 ring-offset-2 ring-offset-background rounded-md;
+    }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+    overflow: hidden;
 }
 
 @layer components {
@@ -152,6 +168,50 @@ a::selection {
 
     .section-padding {
         @apply py-20 md:py-28 lg:py-32;
+    }
+
+    /* Cursor-following glow, driven by --mx / --my set in SpotlightCard */
+    .spotlight::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+                hsl(var(--primary) / 0.12),
+                transparent 45%);
+    }
+
+    .spotlight:hover::before {
+        opacity: 1;
+    }
+
+    .marquee:hover .animate-marquee {
+        animation-play-state: paused;
+    }
+
+    /* Film-grain overlay for depth */
+    .grain {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        opacity: 0.035;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }
 

@@ -2,19 +2,16 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 const phrases = [
-  "Building Scalable Web Applications",
-  "Developing Custom SaaS Solutions",
-  "Creating Secure Backend Systems",
-  "Deploying to AWS Cloud",
-  "Automating DevOps Workflows",
-  "Designing High-Performance APIs",
-  "Optimizing Performance & Scalability",
+  "Full Stack Developer",
+  "Cloud & DevOps on AWS",
+  "MERN & Django",
+  "AI-powered web apps",
 ];
 
-const TYPING_SPEED = 60;
-const DELETING_SPEED = 20;
-const PAUSE_AFTER_TYPE = 800;
-const PAUSE_AFTER_DELETE = 400;
+const TYPING_SPEED = 70;
+const DELETING_SPEED = 35;
+const PAUSE_AFTER_TYPE = 1600;
+const PAUSE_AFTER_DELETE = 300;
 
 const Typewriter = () => {
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -22,46 +19,40 @@ const Typewriter = () => {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const currentPhrase = phrases[phraseIndex];
+    const phrase = phrases[phraseIndex];
+    let delay = isDeleting ? DELETING_SPEED : TYPING_SPEED;
+    let step: () => void;
 
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (charIndex < currentPhrase.length) {
-            setCharIndex((c) => c + 1);
-          } else {
-            setTimeout(() => setIsDeleting(true), PAUSE_AFTER_TYPE);
-          }
-        } else {
-          if (charIndex > 0) {
-            setCharIndex((c) => c - 1);
-          } else {
-            setIsDeleting(false);
-            setPhraseIndex((p) => (p + 1) % phrases.length);
-          }
-        }
-      },
-      isDeleting ? DELETING_SPEED : charIndex === phrases[phraseIndex].length ? PAUSE_AFTER_TYPE : TYPING_SPEED
-    );
+    if (!isDeleting && charIndex === phrase.length) {
+      delay = PAUSE_AFTER_TYPE;
+      step = () => setIsDeleting(true);
+    } else if (isDeleting && charIndex === 0) {
+      delay = PAUSE_AFTER_DELETE;
+      step = () => {
+        setIsDeleting(false);
+        setPhraseIndex((p) => (p + 1) % phrases.length);
+      };
+    } else {
+      step = () => setCharIndex((c) => c + (isDeleting ? -1 : 1));
+    }
 
-    return () => clearTimeout(timeout);
+    // Single timer per state change, always cleaned up.
+    const t = setTimeout(step, delay);
+    return () => clearTimeout(t);
   }, [charIndex, isDeleting, phraseIndex]);
 
   return (
-    <motion.span
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="inline-flex items-center"
-    >
-      <span className="gradient-text font-medium">
+    <span className="inline-flex items-center" aria-label={phrases.join(", ")}>
+      <span className="gradient-text font-medium" aria-hidden>
         {phrases[phraseIndex].substring(0, charIndex)}
       </span>
       <motion.span
+        aria-hidden
         animate={{ opacity: [1, 0] }}
         transition={{ duration: 0.6, repeat: Infinity, repeatType: "reverse" }}
-        className="inline-block w-[2px] h-[1.2em] bg-primary ml-0.5 align-middle"
+        className="inline-block w-[2px] h-[1.1em] bg-primary ml-1 align-middle"
       />
-    </motion.span>
+    </span>
   );
 };
 

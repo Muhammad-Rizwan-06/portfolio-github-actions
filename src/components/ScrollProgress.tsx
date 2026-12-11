@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { scrollToTop } from "@/lib/scroll";
 
 const ScrollProgress = () => {
   const [showTop, setShowTop] = useState(false);
@@ -9,7 +10,7 @@ const ScrollProgress = () => {
 
   useEffect(() => {
     const handleScroll = () => setShowTop(window.scrollY > 500);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -28,8 +29,8 @@ const ScrollProgress = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="fixed bottom-6 right-6 z-50 w-10 h-10 rounded-full gradient-bg text-primary-foreground flex items-center justify-center shadow-lg glow-hover hover:opacity-90 transition-all"
+            onClick={scrollToTop}
+            className="fixed bottom-4 right-5 sm:bottom-6 sm:right-6 z-50 w-10 h-10 rounded-full gradient-bg text-primary-foreground flex items-center justify-center shadow-lg glow-hover hover:opacity-90 transition-all"
             aria-label="Back to top"
           >
             <ArrowUp size={18} />

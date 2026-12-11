@@ -1,156 +1,162 @@
-import SectionWrapper from "../SectionWrapper";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Calendar } from "lucide-react";
+import SectionWrapper from "../SectionWrapper";
+import SectionHeading from "../ui/SectionHeading";
+import { ease } from "@/lib/motion";
 
 const experiences = [
   {
-    role: "Full Stack Developer",
     company: "DMD Solutions",
-    type: "Onsite · Part Time",
-    logo: "dmd.webp",
+    type: "Onsite · Part-time",
+    logo: "/dmd.webp",
     phases: [
       {
         label: "Full Stack Developer",
-        period: "May 2026 – Present",
+        period: "May 2026 - Present",
         bullets: [
-          "Architected the complete serverless backend for Builtrly CRM using AWS Lambda, API Gateway, and DynamoDB with single-table design.",
-          "Built and maintained REST APIs for Projects, Contracts, Inspections, Work Orders, Maintenance, Employees, Subcontractors, Invoices, and User Management.",
-          "Integrated backend services with the React + Vite frontend, resolving API Gateway routing and DynamoDB conditional expression issues.",
-          "Deployed the frontend to Amazon S3 and CloudFront with a custom domain and ACM wildcard SSL certificate.",
-          "Produced comprehensive API documentation covering endpoint specs, request/response schemas, auth flows, and error handling.",
+          "Shipped multiple live client products, including HiDoctor (hidoctor.pk), Builtrly CRM (app.builtrly.com), the HLPS clinic booking platform (app.hlps.pk) and Haan animated digital invitations (haan.pk).",
+          "HiDoctor: built a healthcare marketplace for clinic visits and video consultations with verified doctors, plus an AI assistant that finds doctors, checks availability, and books, cancels or reschedules appointments through conversation.",
+          "Builtrly: architected the cloud backend on AWS with DynamoDB (single-table design), with REST APIs for contracts, inspections, work orders, invoices, subcontractors and users.",
+          "Builtrly: deployed the React + Vite frontend on S3 + CloudFront with a custom domain and ACM wildcard SSL, and wrote the full API documentation.",
+          "HLPS: built specialist search with filters, live availability and in-clinic or video session booking, plus separate admin, patient and specialist dashboards and an AI assistant.",
+          "Haan: built an animated wedding invitation and save-the-date product with a design catalogue, one-time checkout and a client portal, now used for 1,500+ celebrations.",
         ],
       },
     ],
-    stack: ["AWS Lambda", "API Gateway", "DynamoDB", "React", "Vite", "S3", "CloudFront", "ACM", "TypeScript"],
+    stack: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "PostgreSQL / MySQL", "AWS Lambda", "API Gateway", "DynamoDB", "S3", "CloudFront", "AI Integration"],
   },
   {
-    role: "Full Stack Developer",
     company: "Solution Nex",
     type: "Onsite",
-    logo: "SN_BLACK_BG.png",
+    logo: "/SN_BLACK_BG.png",
     phases: [
       {
         label: "Full Stack Developer",
-        period: "Nov 2025 – May 2026",
+        period: "Nov 2025 - May 2026",
         bullets: [
-          "Built a full-stack inventory and expense management system using the MERN stack, supporting inventory, invoicing, and expense tracking across multiple outlets.",
-          "Developed interactive analytics dashboards to monitor sales performance, inventory levels, and business expenses in real time.",
-          "Streamlined invoice and expense management workflows, reducing manual effort across multiple shop locations.",
-          "Designed and developed a scalable tournament management platform using Django with configurable tournament generation, player registration, and administration.",
-          "Implemented AI-powered match result processing, automated prize calculation, and distribution workflows.",
+          "Delivered BMS, a multi-tenant MERN business management system where each company gets an isolated workspace for inventory, invoicing, quotations, ledger, expenses and investments. It now handles sales worth crores of rupees in production.",
+          "Built real-time dashboards for revenue, gross and net profit, expenses and monthly trends.",
+          "Cut manual paperwork by moving day book, invoice and expense workflows into the app.",
+          "Designed a Django tournament platform with configurable brackets, player registration and admin tools.",
+          "Added AI-powered match result processing with automated prize calculation and payout workflows.",
         ],
       },
       {
-        label: "Internship",
+        label: "Full Stack Intern",
         period: "Before Nov 2025",
         bullets: [
-          "Built scalable MERN Inventory Management System with stock control and multi-shop monitoring.",
+          "Built the first version of BMS: inventory and stock control with multi-shop monitoring.",
           "Implemented JWT authentication with role-based access control.",
-          "Optimized database queries for high concurrency.",
+          "Optimized database queries for high-concurrency use.",
         ],
       },
     ],
-    stack: ["React", "Node.js", "Express", "MongoDB", "Django", "MySQL", "JWT", "Tailwind CSS"],
+    stack: ["React", "Node.js", "Express", "MongoDB", "Django", "MySQL", "Multi-tenant Architecture", "Gemini AI", "JWT", "Tailwind CSS"],
   },
 ];
 
 const Experience = () => {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 70%", "end 60%"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
   return (
     <SectionWrapper id="experience">
-      <span className="text-sm font-medium text-primary mb-2 block">
-        Career
-      </span>
-      <h2 className="font-display text-3xl sm:text-4xl font-bold mb-12">
-        Professional <span className="gradient-text">Experience</span>
-      </h2>
+      <SectionHeading
+        eyebrow="Experience"
+        title="Where I've"
+        highlight="shipped"
+        subtitle="Production systems delivered for clients, from architecture to deployment."
+      />
 
-      <div className="space-y-6">
-        {experiences.map((exp, expIndex) => (
-          <motion.div
-            key={exp.company}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: expIndex * 0.1 }}
-            className="group glass-card overflow-hidden hover:border-primary/30 hover:shadow-xl transition-all duration-300"
-          >
-            {/* Company Header */}
-            <div className="bg-gradient-to-r from-primary/5 to-accent/5 p-6 border-b border-border/30">
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-xl bg-background flex items-center justify-center flex-shrink-0 group-hover:shadow-lg transition-all duration-300 ring-2 ring-primary/10">
-                  {exp.logo ? (
-                    <img
-                      src={exp.logo}
-                      alt={exp.company}
-                      className="w-12 h-12 object-contain"
-                    />
-                  ) : (
-                    <span className="text-xl font-bold text-primary">
-                      {exp.company.charAt(0)}
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <h3 className="font-display font-semibold text-lg text-foreground group-hover:text-primary transition-colors">
-                    {exp.role}
-                  </h3>
-                  <p className="text-primary font-medium">{exp.company}</p>
-                  <p className="text-xs text-muted-foreground mt-0.5">{exp.type}</p>
-                </div>
-              </div>
-            </div>
+      <div ref={timelineRef} className="relative pl-8 md:pl-12">
+        {/* Track + scroll-linked progress line */}
+        <div className="absolute left-[11px] md:left-[19px] top-2 bottom-2 w-px bg-border/60" aria-hidden />
+        <motion.div
+          style={{ scaleY: progress }}
+          className="absolute left-[11px] md:left-[19px] top-2 bottom-2 w-px origin-top bg-gradient-to-b from-primary via-amber-400 to-primary/30"
+          aria-hidden
+        />
 
-            {/* Phases */}
-            <div className="p-6 space-y-6">
-              <div className="space-y-5">
-                {exp.phases.map((phase, phaseIndex) => (
-                  <div key={phase.label} className="relative">
-                    <div className="flex items-start gap-4">
-                      <div className="flex flex-col items-center">
-                        <div className="w-3 h-3 rounded-full bg-primary mt-2 flex-shrink-0" />
-                        {phaseIndex < exp.phases.length - 1 && (
-                          <div className="w-0.5 flex-1 min-h-[3rem] bg-gradient-to-b from-primary to-primary/20 my-1" />
-                        )}
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                          <h4 className="font-medium text-foreground">{phase.label}</h4>
-                          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                            <Calendar size={14} className="text-primary" />
-                            <span>{phase.period}</span>
-                          </div>
-                        </div>
-                        <ul className="space-y-1.5">
-                          {phase.bullets.map((bullet, i) => (
-                            <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                              <span className="w-1 h-1 rounded-full bg-primary mt-2 flex-shrink-0" />
-                              <span>{bullet}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
+        <ol className="space-y-10">
+          {experiences.map((exp, i) => (
+            <motion.li
+              key={exp.company}
+              initial={{ opacity: 0, x: i % 2 === 0 ? 48 : -48 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, ease: ease.out }}
+              className="relative"
+            >
+              {/* Node */}
+              <span
+                className="absolute -left-8 md:-left-12 top-6 flex h-6 w-6 md:h-10 md:w-10 items-center justify-center rounded-full border border-primary/40 bg-background"
+                aria-hidden
+              >
+                <span className="h-2 w-2 md:h-3 md:w-3 rounded-full bg-primary shadow-[0_0_12px_hsl(var(--primary))]" />
+              </span>
+
+              <div className="spotlight glass-card overflow-hidden transition-colors hover:border-primary/30">
+                <header className="flex items-center gap-4 border-b border-border/40 bg-gradient-to-r from-primary/5 to-transparent p-5 sm:p-6">
+                  <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-background ring-1 ring-primary/15">
+                    <img src={exp.logo} alt={`${exp.company} logo`} className="h-10 w-10 object-contain" loading="lazy" />
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <h3 className="font-display text-xl font-semibold">{exp.company}</h3>
+                    <p className="text-xs text-muted-foreground">{exp.type}</p>
+                  </div>
+                </header>
 
-              {/* Tech Stack */}
-              <div className="pt-2 border-t border-border/30">
-                <h4 className="font-medium text-sm mb-3 text-foreground">Tech Stack</h4>
-                <div className="flex flex-wrap gap-2">
-                  {exp.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-xs px-3 py-1.5 rounded-lg bg-primary/10 text-primary font-medium group-hover:bg-primary/20 transition-colors"
-                    >
-                      {tech}
-                    </span>
+                <div className="space-y-7 p-5 sm:p-6">
+                  {exp.phases.map((phase) => (
+                    <div key={phase.label}>
+                      <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                        <h4 className="font-semibold text-primary">{phase.label}</h4>
+                        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <Calendar size={13} className="text-primary" />
+                          {phase.period}
+                        </span>
+                      </div>
+                      <motion.ul
+                        initial="hidden"
+                        whileInView="show"
+                        viewport={{ once: true }}
+                        transition={{ staggerChildren: 0.06, delayChildren: 0.2 }}
+                        className="space-y-2"
+                      >
+                        {phase.bullets.map((bullet) => (
+                          <motion.li
+                            key={bullet}
+                            variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
+                            className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+                          >
+                            <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-primary" />
+                            <span>{bullet}</span>
+                          </motion.li>
+                        ))}
+                      </motion.ul>
+                    </div>
                   ))}
+
+                  <ul className="flex flex-wrap gap-2 border-t border-border/40 pt-5">
+                    {exp.stack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            </div>
-          </motion.div>
-        ))}
+            </motion.li>
+          ))}
+        </ol>
       </div>
     </SectionWrapper>
   );

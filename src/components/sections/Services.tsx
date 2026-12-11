@@ -1,148 +1,168 @@
+import { Link } from "react-router-dom";
+import { Code2, Briefcase, Plug, Cloud, Database, Wrench, ArrowRight, MessageCircle, Sparkles, LucideIcon } from "lucide-react";
 import SectionWrapper from "../SectionWrapper";
-import { motion } from "framer-motion";
-
-const services = [
-  {
-    title: "Full Stack Web Development",
-    description:
-      "Build modern, scalable web applications that deliver exceptional user experiences and support your business as it grows.",
-    what: [
-      "Custom web applications",
-      "Business websites",
-      "Admin dashboards",
-      "Customer & employee portals",
-    ],
-  },
-  {
-    title: "Custom Business Software",
-    description:
-      "Transform manual processes into efficient digital solutions with software built specifically for your business needs.",
-    what: [
-      "CRM & ERP systems",
-      "Inventory management",
-      "Finance & invoicing",
-      "Role-based access control",
-    ],
-  },
-  {
-    title: "API Development & Integrations",
-    description:
-      "Connect your application with payment gateways, email services, cloud platforms, and third-party tools through secure, reliable APIs.",
-    what: [
-      "REST API development",
-      "Payment gateway integration",
-      "Email & notification services",
-      "Third-party integrations",
-    ],
-  },
-  {
-    title: "Cloud & DevOps Solutions",
-    description:
-      "Deploy, automate, and scale your applications using modern cloud infrastructure and DevOps best practices.",
-    what: [
-      "AWS cloud deployment",
-      "Docker containerization",
-      "CI/CD automation",
-      "Domain, SSL & infrastructure setup",
-    ],
-  },
-  {
-    title: "Database Design & Optimization",
-    description:
-      "Design fast, secure, and scalable databases that keep your applications reliable as your data and users grow.",
-    what: [
-      "MongoDB, MySQL & DynamoDB",
-      "Performance optimization",
-      "Data modeling",
-      "Migration & maintenance",
-    ],
-  },
-  {
-    title: "Maintenance & Technical Support",
-    description:
-      "Keep your application secure, optimized, and continuously improving with ongoing maintenance and feature development.",
-    what: [
-      "Bug fixes & troubleshooting",
-      "Performance optimization",
-      "New feature development",
-      "Monitoring & updates",
-    ],
-  },
-];
+import SectionHeading from "../ui/SectionHeading";
+import SpotlightCard from "../ui/SpotlightCard";
+import MagneticButton from "../ui/MagneticButton";
+import { Reveal, RevealItem } from "../ui/Reveal";
 
 const WA_NUMBER = "923061787775";
 
+interface Service {
+  title: string;
+  icon: LucideIcon;
+  description: string;
+  what: string[];
+  featured?: boolean;
+}
+
+const services: Service[] = [
+  {
+    title: "AI Integration",
+    icon: Sparkles,
+    description:
+      "Add practical AI to your product: assistants that answer your customers, pipelines that process documents and data, and workflows that remove repetitive manual work.",
+    what: ["LLM chat assistants", "Document & data processing", "AI workflow automation", "MCP integrations"],
+    featured: true,
+  },
+  {
+    title: "Full Stack Web Development",
+    icon: Code2,
+    description: "Modern, high-performance web applications designed to scale with your business.",
+    what: ["Custom web apps", "Business websites", "Admin dashboards", "Customer portals"],
+  },
+  {
+    title: "Custom Business Software",
+    icon: Briefcase,
+    description: "Replace spreadsheets and manual processes with software built around your team's workflows.",
+    what: ["CRM & ERP", "Inventory", "Finance & invoicing", "Role-based access"],
+  },
+  {
+    title: "APIs & Integrations",
+    icon: Plug,
+    description: "Secure, well-documented APIs that connect your product to payment gateways, email, cloud services and third-party tools.",
+    what: ["REST APIs", "Payment gateways", "Email & notifications", "Third-party services"],
+  },
+  {
+    title: "Cloud & DevOps",
+    icon: Cloud,
+    description: "Deploy on AWS, automate releases and run reliable infrastructure without the operational overhead.",
+    what: ["AWS deployment", "Docker", "CI/CD pipelines", "Domains & SSL"],
+  },
+  {
+    title: "Database Design",
+    icon: Database,
+    description: "Data models that remain fast and reliable as your users and data grow.",
+    what: ["MongoDB · MySQL · DynamoDB", "Query optimization", "Data modeling", "Migrations"],
+  },
+  {
+    title: "Maintenance & Support",
+    icon: Wrench,
+    description: "Ongoing support to keep your application secure, performant and evolving after launch.",
+    what: ["Bug fixes", "Performance tuning", "New features", "Monitoring & updates"],
+  },
+];
+
+const process = [
+  { step: "Discover", text: "We define goals, users and constraints, then agree on a clear scope and estimate." },
+  { step: "Design", text: "Architecture, data model and user flows are agreed before development begins." },
+  { step: "Build", text: "Regular demos on a staging environment, so progress is always visible." },
+  { step: "Launch & support", text: "Production deployment, handover documentation and ongoing support as required." },
+];
+
+const waLink = (service?: string) =>
+  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(
+    service ? `Hi Rizwan, I'm interested in your ${service} service.` : "Hi Rizwan, I have a project in mind."
+  )}`;
+
 const Services = () => {
   return (
-    <SectionWrapper id="services">
-      <div className="mb-12">
-        <motion.span
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-sm font-medium text-primary mb-2 block"
-        >
-          What I Offer
-        </motion.span>
-        <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4">
-          Services & <span className="gradient-text">Expertise</span>
-        </h2>
-        <p className="text-muted-foreground max-w-2xl leading-relaxed">
-          Whether you have a rough idea or a detailed spec, I can help you build it — and keep it running.
-        </p>
-      </div>
+    <div className="pt-16">
+      <SectionWrapper id="services">
+        <SectionHeading
+          eyebrow="Services"
+          title="How I can"
+          highlight="help you"
+          subtitle="Whether you have an early idea or a detailed specification, I can help you design, build and maintain it."
+        />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {services.map((service, i) => (
-          <motion.div
-            key={service.title}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.07, duration: 0.4 }}
-            className="group glass-card p-5 rounded-xl hover:border-primary/30 hover:shadow-lg transition-all duration-300 relative overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="relative z-10">
-              <h3 className="font-display font-semibold text-base mb-1.5 text-foreground group-hover:text-primary transition-colors">
-                {service.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                {service.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5 mb-4">
-                {service.what.map((item) => (
-                  <span
-                    key={item}
-                    className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20"
+        <Reveal stagger={0.07} className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.map(({ title, icon: Icon, description, what, featured }, i) => (
+            <RevealItem key={title} className={featured ? "md:col-span-2 lg:col-span-3" : ""}>
+              <SpotlightCard
+                className={`group h-full p-6 sm:p-7 ${featured ? "border-primary/40 bg-gradient-to-br from-primary/10 to-transparent" : ""}`}
+                tilt={featured ? 1 : 4}
+              >
+                <div className="flex h-full flex-col">
+                  <div className="mb-6 flex items-start justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                      <Icon size={22} />
+                    </div>
+                    <span className="font-display text-3xl font-bold text-border transition-colors group-hover:text-primary/30">
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-lg font-semibold mb-2">{title}</h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground mb-5">{description}</p>
+                  <ul className="mb-6 flex flex-wrap gap-1.5">
+                    {what.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-primary/20 bg-primary/10 px-2.5 py-0.5 text-[11px] text-primary"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={waLink(title)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex w-fit items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
                   >
-                    {item}
-                  </span>
-                ))}
-              </div>
-              <div className="flex items-center gap-2">
-                <a
-                  href={`https://wa.me/923061787775?text=Hi%20Rizwan%2C%20I'm%20interested%20in%20your%20${encodeURIComponent(service.title)}%20service.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-black font-medium px-3 py-1.5 rounded-lg bg-[#25d366]  border border-[#25d366]/30 hover:bg-[#25d366] hover:text-white transition-all duration-200"
-                >
-                  <img src="/whatsapp.png" alt="WhatsApp" className="w-3.5 h-3.5" />
-                  WhatsApp
-                </a>
-                <a
-                  href="/contact"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-primary/20  border border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all duration-200"
-                >
-                  Get in touch →
-                </a>
+                    Discuss this service
+                    <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+                  </a>
+                </div>
+              </SpotlightCard>
+            </RevealItem>
+          ))}
+        </Reveal>
+      </SectionWrapper>
 
+      {/* Process */}
+      <SectionWrapper id="process" className="!pt-0">
+        <SectionHeading eyebrow="Process" title="How I" highlight="deliver projects" />
+        <Reveal stagger={0.1} as="ul" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {process.map(({ step, text }, i) => (
+            <RevealItem as="li" key={step} className="relative">
+              <div className="glass-card h-full p-6">
+                <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-full gradient-bg font-display text-sm font-bold text-primary-foreground">
+                  {i + 1}
+                </span>
+                <h3 className="font-display font-semibold mb-2">{step}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{text}</p>
               </div>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-    </SectionWrapper>
+            </RevealItem>
+          ))}
+        </Reveal>
+
+        <Reveal className="mt-14 flex flex-col items-center gap-4 text-center">
+          <p className="text-muted-foreground">Not sure which service fits your needs? Let's discuss your project.</p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <MagneticButton href={waLink()} external>
+              <MessageCircle size={18} /> Chat on WhatsApp
+            </MagneticButton>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-background/40 px-7 py-3 text-sm sm:text-base font-semibold transition-colors hover:border-primary/50 hover:text-primary"
+            >
+              Send a message <ArrowRight size={18} />
+            </Link>
+          </div>
+        </Reveal>
+      </SectionWrapper>
+    </div>
   );
 };
 

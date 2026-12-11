@@ -1,110 +1,112 @@
-import SectionWrapper from "../SectionWrapper";
 import { motion } from "framer-motion";
+import { Monitor, Server, Cloud, Database, Wrench, Sparkles, LucideIcon } from "lucide-react";
+import SectionWrapper from "../SectionWrapper";
+import SectionHeading from "../ui/SectionHeading";
+import SpotlightCard from "../ui/SpotlightCard";
+import { Reveal, RevealItem } from "../ui/Reveal";
 
-const skillCategories = [
+interface Category {
+  title: string;
+  icon: LucideIcon;
+  blurb: string;
+  skills: string[];
+  span: string;
+}
+
+const skillCategories: Category[] = [
   {
     title: "Frontend",
-    skills: ["React.js", "Redux Toolkit", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "Responsive Design"],
+    icon: Monitor,
+    blurb: "Fast, accessible user interfaces",
+    skills: ["React.js", "TypeScript", "Redux Toolkit", "JavaScript (ES6+)", "Tailwind CSS", "Responsive Design"],
+    span: "lg:col-span-2",
   },
   {
     title: "Backend",
-    skills: ["Node.js", "Express.js", "Django", "REST APIs", "JWT Authentication", "Role-Based Access Control"],
+    icon: Server,
+    blurb: "Secure, well-documented APIs",
+    skills: ["Node.js", "Express.js", "Django", "REST APIs", "JWT Auth", "Role-Based Access Control"],
+    span: "lg:col-span-2",
   },
   {
     title: "Cloud & DevOps",
-    skills: ["AWS Lambda", "API Gateway", "S3", "CloudFront", "EC2", "SES", "CloudWatch", "Docker", "GitHub Actions", "Jenkins", "CI/CD"],
+    icon: Cloud,
+    blurb: "Cloud infrastructure and automated delivery",
+    skills: ["AWS EC2", "S3", "CloudFront", "Lambda", "API Gateway", "SES", "CloudWatch", "Docker", "GitHub Actions", "Jenkins", "CI/CD"],
+    span: "lg:col-span-2",
   },
   {
     title: "Databases",
+    icon: Database,
+    blurb: "Data models that scale",
     skills: ["DynamoDB (Single-Table Design)", "MongoDB", "MySQL"],
+    span: "lg:col-span-2",
   },
   {
     title: "Tools & Practices",
-    skills: ["Git", "Postman", "MCP (Model Context Protocol)", "Serverless Architecture", "Microservices"],
+    icon: Wrench,
+    blurb: "Engineering practices",
+    skills: ["Git", "Postman", "Cloud Architecture", "Serverless", "Microservices"],
+    span: "lg:col-span-2",
+  },
+  {
+    title: "AI & LLMs",
+    icon: Sparkles,
+    blurb: "Practical AI in production apps",
+    skills: ["Claude API", "Gemini API", "OpenAI API", "Prompt Engineering", "MCP (Model Context Protocol)", "AI Assistants"],
+    span: "lg:col-span-2",
   },
 ];
+
+const chip = {
+  hidden: { opacity: 0, y: 8 },
+  show: { opacity: 1, y: 0 },
+};
 
 const Skills = () => {
   return (
     <SectionWrapper id="skills">
-      <span className="text-sm font-medium text-primary mb-2 block">
-        Skills & Expertise
-      </span>
-      <h2 className="font-display text-3xl sm:text-4xl font-bold mb-12">
-        Technologies I <span className="gradient-text">work with</span>
-      </h2>
+      <SectionHeading
+        eyebrow="Skills"
+        title="The toolkit"
+        highlight="behind the work"
+        subtitle="The technologies I use to design, build and operate production systems."
+      />
 
-      {/* Main skill categories */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
-        {skillCategories.slice(0, 3).map((category, catIndex) => (
-          <motion.div
-            key={category.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: catIndex * 0.1 }}
-            className="glass-card p-6 group hover:border-primary/30 glow-hover transition-all"
-          >
-            <h3 className="font-display font-semibold text-lg mb-6 gradient-text relative inline-block pb-3">
-              {category.title}
-              <motion.div
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
+      <Reveal stagger={0.08} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
+        {skillCategories.map(({ title, icon: Icon, blurb, skills, span }) => (
+          <RevealItem key={title} className={span}>
+            <SpotlightCard className="h-full p-6 sm:p-7">
+              <div className="mb-6 flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/20">
+                  <Icon size={22} />
+                </div>
+                <div>
+                  <h3 className="font-display text-lg font-semibold">{title}</h3>
+                  <p className="text-xs text-muted-foreground">{blurb}</p>
+                </div>
+              </div>
+              <motion.ul
+                initial="hidden"
+                whileInView="show"
                 viewport={{ once: true }}
-                transition={{ delay: catIndex * 0.1 + 0.1, duration: 0.6 }}
-                className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-primary origin-left rounded-full"
-              />
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <motion.span
-                  key={skill}
-                  whileHover={{ scale: 1.05 }}
-                  className="px-3 py-1.5 text-sm rounded-md bg-background/60 border border-border/50 text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors cursor-default"
-                >
-                  {skill}
-                </motion.span>
-              ))}
-            </div>
-          </motion.div>
+                transition={{ staggerChildren: 0.04, delayChildren: 0.2 }}
+                className="flex flex-wrap gap-2"
+              >
+                {skills.map((skill) => (
+                  <motion.li
+                    key={skill}
+                    variants={chip}
+                    className="cursor-default rounded-lg border border-border/60 bg-background/50 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                  >
+                    {skill}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </SpotlightCard>
+          </RevealItem>
         ))}
-      </div>
-
-      {/* Database and Tools - Half width each */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {skillCategories.slice(3).map((category, catIndex) => (
-          <motion.div
-            key={category.title}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: (3 + catIndex) * 0.1 }}
-            className="glass-card p-6 group hover:border-primary/30 glow-hover transition-all"
-          >
-            <h3 className="font-display font-semibold text-lg mb-6 gradient-text relative inline-block pb-3">
-              {category.title}
-              <motion.div
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: (3 + catIndex) * 0.1 + 0.1, duration: 0.6 }}
-                className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-accent to-primary origin-left rounded-full"
-              />
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <motion.span
-                  key={skill}
-                  whileHover={{ scale: 1.05 }}
-                  className="px-3 py-1.5 text-sm rounded-md bg-background/60 border border-border/50 text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors cursor-default"
-                >
-                  {skill}
-                </motion.span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      </Reveal>
     </SectionWrapper>
   );
 };
